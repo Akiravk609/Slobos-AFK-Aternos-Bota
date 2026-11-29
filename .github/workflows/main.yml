@@ -1,0 +1,25 @@
+name: Minecraft AFK Bot 24/7
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */5 * * *'
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Скачиваем код бота
+        uses: actions/checkout@v4
+
+      - name: Устанавливаем Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Устанавливаем библиотеки
+        run: npm install
+
+      - name: Запускаем бота
+        run: node index.js
